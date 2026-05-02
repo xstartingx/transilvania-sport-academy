@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom fonts from Webflow CDN ── */
+@font-face {
+  font-family: 'Ntf Grand';
+  src: url('https://cdn.prod.website-files.com/66c725affffe21810fb6ef86/66c72f676745213c25d8686c_NTF-Grand-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ntf Grand';
+  src: url('https://cdn.prod.website-files.com/66c725affffe21810fb6ef86/66c88189829596db0d1601f1_NTF-Grand-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rubik';
+  src: url('https://cdn.prod.website-files.com/66c725affffe21810fb6ef86/66c72f9049bbd945e2a2e49c_Rubik-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── CSS Variables — Transilvania Sport Academy palette ── */
+:root {
+  --white: white;
+  --dark-blue: #002B7F;   /* Romanian flag blue */
+  --red: #CE1126;         /* Romanian flag red  */
+  --light-blue: #003DA5;  /* brighter Romanian blue (navbar) */
+  --yellow: #FCD116;      /* Romanian flag yellow */
+  --black: black;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: 'Ntf Grand', sans-serif;
+  font-weight: 700;
+  color: #333;
+  background-color: #fff;
+  min-height: 100%;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ── Webflow-style section ── */
+.section {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Banner / Hero ── */
+.banner-section {
+  z-index: 2;
+  background: #060606;
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .banner-section {
+    overflow: visible;
+  }
+}
+
+.banner-img {
+  z-index: 1;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  position: absolute;
+  bottom: -40px;
+  left: 10%;
+  right: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .banner-img {
+    width: 270vw;
+    max-width: 270vw;
+    /* center: (270vw - 100vw) / 2 = 85vw from left */
+    left: -65vw;
+    right: auto;
+    top: -7%;
+    bottom: auto;
+    margin: 0;
+    transform: translateY(-50%);
+    z-index: 6;
+  }
+}
+
+.banner-text {
+  border-left: 4px solid var(--white);
+  color: var(--white);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 0;
+  padding-left: 24px;
+  font-family: 'Ntf Grand', sans-serif;
+  font-size: 32px;
+  line-height: 1;
+  position: absolute;
+  top: 22%;
+  right: 8%;
+}
+
+/* ── Blue section ── */
+.blue-section {
+  background-color: var(--dark-blue);
+}
+
+.blue-section.after-banner {
+  z-index: 2;
+}
+
+/* ── Red section ── */
+.red-section {
+  z-index: 2;
+  background-color: var(--red);
+  position: relative;
+}
+
+/* ── Light-blue section ── */
+.lightblue-section {
+  background-color: var(--light-blue);
+  position: relative;
+}
+
+/* ── Button ── */
+.btn-regular {
+  border: 2px solid var(--white);
+  border-radius: 100px;
+  padding: 24px 42px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  font-family: 'Ntf Grand', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.2s ease, transform 0.18s cubic-bezier(0.34,1.56,0.64,1);
+}
+.btn-regular:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+}
+.btn-regular:active {
+  transform: translateY(0);
+}
+
+/* ── Container ── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Scroll animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ── Mobile overrides ── */
+@media (max-width: 767px) {
+  .btn-regular {
+    padding: 16px 28px;
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .card-bg-img {
+    object-fit: contain !important;
+    object-position: center center;
+  }
+
+  .our-teams-header {
+    position: relative;
+    z-index: 15;
+  }
+}
