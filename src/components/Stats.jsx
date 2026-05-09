@@ -90,7 +90,7 @@ export default function Stats() {
   return (
     <section ref={ref} style={{
       padding: 'clamp(48px, 8vw, 80px) 16px',
-      background: '#060606',
+      background: '#002B7F',
       color: '#fff',
     }}>
       <div style={{ maxWidth: 520, margin: '0 auto' }}>

@@ -32,6 +32,7 @@ export default function Camps() {
             <img
               src="/camp1.png"
               alt="Camp Hauptbild"
+              loading="lazy"
               style={{ width: '100%', display: 'block', objectFit: 'cover' }}
             />
           </div>
@@ -42,6 +43,7 @@ export default function Camps() {
               <img
                 src="/camp2.png"
                 alt="Camp links"
+                loading="lazy"
                 style={{ width: '100%', display: 'block', objectFit: 'cover' }}
               />
             </div>
@@ -49,6 +51,7 @@ export default function Camps() {
               <img
                 src="/camp3.png"
                 alt="Camp rechts"
+                loading="lazy"
                 style={{ width: '100%', display: 'block', objectFit: 'cover' }}
               />
             </div>
@@ -60,6 +63,7 @@ export default function Camps() {
           <img
             src={assets.campIcons}
             alt="Camp Symbole"
+            loading="lazy"
             style={{ width: '100%', maxWidth: '600px', display: 'block' }}
           />
         </div>

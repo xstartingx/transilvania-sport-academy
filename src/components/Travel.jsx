@@ -11,6 +11,7 @@ export default function Travel() {
         src={assets.sectionRedBottom}
         alt=""
         aria-hidden="true"
+        loading="lazy"
         style={{ display: 'block', width: '100%', marginTop: '-2px' }}
       />
 
@@ -28,6 +29,7 @@ export default function Travel() {
           src={assets.travelBg}
           alt=""
           aria-hidden="true"
+          loading="lazy"
           style={{
             width: '100%',
             height: '100%',
@@ -62,6 +64,7 @@ export default function Travel() {
               src={assets.globeVector}
               alt=""
               aria-hidden="true"
+              loading="lazy"
               style={{
                 position: 'absolute',
                 top: '50%',
@@ -77,6 +80,7 @@ export default function Travel() {
             <img
               src={assets.girlInUniform}
               alt="Spielerin in Uniform"
+              loading="lazy"
               style={{
                 width: 'clamp(180px, 35vw, 320px)',
                 position: 'relative',

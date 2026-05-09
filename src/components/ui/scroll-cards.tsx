@@ -45,6 +45,7 @@ const Card: FC<iCardProps> = ({ title, description, color, textColor, src }) => 
             alt=""
             aria-hidden="true"
             className="card-bg-img"
+            loading="lazy"
             style={{
               position: "absolute",
               inset: 0,

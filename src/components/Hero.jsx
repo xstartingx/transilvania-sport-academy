@@ -10,18 +10,22 @@ export default function Hero() {
     v.play().catch(() => {})
   }, [])
 
+  const handleVideoEnd = () => {
+    window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })
+  }
+
   return (
     <section
       className="section banner-section"
-      style={{ paddingTop: '76px' /* navbar height */ }}
+      style={{ paddingTop: '76px', backgroundColor: '#001a4d' }}
     >
       {/* Video background */}
       <video
         ref={videoRef}
         autoPlay
         muted
-        loop
         playsInline
+        onEnded={handleVideoEnd}
         preload="auto"
         aria-hidden="true"
         style={{
@@ -35,7 +39,6 @@ export default function Hero() {
           zIndex: 0,
           pointerEvents: 'none',
           willChange: 'transform',
-          backfaceVisibility: 'hidden',
         }}
       >
         <source src="/hero-bg.mp4" type="video/mp4" />
