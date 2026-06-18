@@ -1,0 +1,17 @@
+node_modules
+dist
+*.log
+*.tsbuildinfo
+.vercel
+
+# Claude Code local skills/settings (per-user, not project source)
+.claude/
+
+# Python artifacts (some local Claude skills include .py scripts)
+__pycache__/
+*.pyc
+
+# Local debug artifacts at project root
+/hero_*.png
+/screenshot_*.png
+/navbar_*.png

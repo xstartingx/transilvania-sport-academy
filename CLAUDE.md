@@ -1,5 +1,7 @@
 # Transilvania Sport Academy — React/Vite Project
 
+> **Design system:** read [design-system.md](design-system.md) before making any visual/typographic/motion change. It is the source of truth for colours, fonts, spacing, components, motion, and the section catalogue.
+
 ## Stack
 - React + Vite (JSX/TSX mixed)
 - Tailwind CSS v3 (mobile-first, `md:` = 768px+)

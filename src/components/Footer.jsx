@@ -9,7 +9,7 @@ export default function Footer() {
     >
       <div className="container">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
-          <img src="/logo.png" alt="Transilvania Sport Academy" style={{ height: '52px', width: '52px', objectFit: 'cover', borderRadius: '50%' }} />
+          <img src="/logo.webp" alt="Transilvania Sport Academy" width={52} height={52} loading="lazy" decoding="async" style={{ height: '52px', width: '52px', objectFit: 'cover', borderRadius: '50%' }} />
 
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 list-none m-0 p-0">
             {['Über Transilvania', 'Galerie', 'Kalendar', 'Vereine', 'Kontakt'].map((item) => (

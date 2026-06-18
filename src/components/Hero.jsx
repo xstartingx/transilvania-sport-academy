@@ -26,7 +26,7 @@ export default function Hero() {
         muted
         playsInline
         onEnded={handleVideoEnd}
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
         style={{
           position: 'absolute',
@@ -38,7 +38,6 @@ export default function Hero() {
           objectPosition: 'center center',
           zIndex: 0,
           pointerEvents: 'none',
-          willChange: 'transform',
         }}
       >
         <source src="/hero-bg.mp4" type="video/mp4" />

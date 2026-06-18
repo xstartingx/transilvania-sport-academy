@@ -10,8 +10,8 @@ export default {
         'tsa-yellow': '#FCD116',
       },
       fontFamily: {
-        ntf:   ['"Ntf Grand"', 'Impact', 'sans-serif'],
-        rubik: ['Rubik', 'sans-serif'],
+        ntf:   ['Anton', 'Impact', 'sans-serif'],
+        rubik: ['Lora', 'Georgia', 'serif'],
       },
     },
   },

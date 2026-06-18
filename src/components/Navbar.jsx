@@ -26,8 +26,11 @@ export default function Navbar() {
         {/* Left: logo + name */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <img
-            src="/logo.png"
+            src="/logo.webp"
             alt="Transilvania Sport Academy"
+            width={48}
+            height={48}
+            decoding="async"
             style={{
               width: '48px',
               height: '48px',
@@ -42,7 +45,7 @@ export default function Navbar() {
               style={{
                 color: '#ffffff',
                 fontSize: '15px',
-                fontWeight: 700,
+                fontWeight: 500,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
                 lineHeight: 1.1,
@@ -86,7 +89,7 @@ export default function Navbar() {
               width: '28px',
               height: '2px',
               backgroundColor: menuOpen ? 'transparent' : '#ffffff',
-              transition: 'all 0.25s ease',
+              transition: 'transform 0.25s ease, background-color 0.25s ease',
               transform: menuOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none',
             }}
           />
@@ -96,7 +99,7 @@ export default function Navbar() {
               width: '28px',
               height: '2px',
               backgroundColor: '#ffffff',
-              transition: 'all 0.25s ease',
+              transition: 'opacity 0.25s ease',
               opacity: menuOpen ? 0 : 1,
             }}
           />
@@ -106,15 +109,16 @@ export default function Navbar() {
               width: '28px',
               height: '2px',
               backgroundColor: menuOpen ? 'transparent' : '#ffffff',
-              transition: 'all 0.25s ease',
+              transition: 'transform 0.25s ease, background-color 0.25s ease',
               transform: menuOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none',
             }}
           />
         </button>
       </nav>
 
-      {/* Slide-down mobile/desktop menu */}
+      {/* Slide-down mobile/desktop menu — transform/opacity for compositor-only animation */}
       <div
+        aria-hidden={!menuOpen}
         style={{
           position: 'fixed',
           top: '72px',
@@ -122,10 +126,13 @@ export default function Navbar() {
           right: 0,
           zIndex: 49,
           backgroundColor: '#0d0d0d',
-          borderBottom: menuOpen ? '1px solid rgba(255,255,255,0.08)' : 'none',
-          overflow: 'hidden',
-          maxHeight: menuOpen ? '400px' : '0',
-          transition: 'max-height 0.35s cubic-bezier(0.16,1,0.3,1)',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          transformOrigin: 'top center',
+          transform: menuOpen ? 'translateY(0)' : 'translateY(-110%)',
+          opacity: menuOpen ? 1 : 0,
+          pointerEvents: menuOpen ? 'auto' : 'none',
+          transition: 'transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.25s ease',
+          willChange: 'transform',
         }}
       >
         <div style={{ padding: '12px 20px 20px' }}>

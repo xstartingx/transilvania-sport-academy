@@ -2,28 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Custom fonts from Webflow CDN ── */
-@font-face {
-  font-family: 'Ntf Grand';
-  src: url('https://cdn.prod.website-files.com/66c725affffe21810fb6ef86/66c72f676745213c25d8686c_NTF-Grand-Bold.otf') format('opentype');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Ntf Grand';
-  src: url('https://cdn.prod.website-files.com/66c725affffe21810fb6ef86/66c88189829596db0d1601f1_NTF-Grand-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Rubik';
-  src: url('https://cdn.prod.website-files.com/66c725affffe21810fb6ef86/66c72f9049bbd945e2a2e49c_Rubik-Medium.ttf') format('truetype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
+/* Fonts loaded via Google Fonts in index.html: Anton + Lora */
 
 /* ── CSS Variables — Transilvania Sport Academy palette ── */
 :root {
@@ -43,14 +22,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 
 body {
   margin: 0;
-  font-family: 'Ntf Grand', sans-serif;
-  font-weight: 700;
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
   color: #333;
   background-color: #fff;
   min-height: 100%;
@@ -122,7 +100,7 @@ img {
   max-width: 300px;
   margin-bottom: 0;
   padding-left: 24px;
-  font-family: 'Ntf Grand', sans-serif;
+  font-family: 'Anton', Impact, sans-serif;
   font-size: 32px;
   line-height: 1;
   position: absolute;
@@ -164,9 +142,9 @@ img {
   align-items: center;
   gap: 12px;
   color: var(--white);
-  font-family: 'Ntf Grand', sans-serif;
+  font-family: 'Anton', Impact, sans-serif;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
@@ -189,19 +167,45 @@ img {
   padding: 0 24px;
 }
 
-/* ── Scroll animation ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16,1,0.3,1);
+/* ── Warm CTA button — calm breathing red glow ── */
+.cta-warm {
+  --red: #e63946;
+  --red-soft: #ff6b74;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  animation: warm-breathe 4.5s ease-in-out infinite;
+  transition: transform 0.2s ease;
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+
+/* Pause the box-shadow paint cycle when the button is off-screen */
+.cta-warm--paused { animation-play-state: paused; }
+
+@keyframes warm-breathe {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+  50% {
+    box-shadow:
+      0 0 28px 5px rgba(230, 57, 70, 0.45),
+      0 0 0 3px rgba(230, 57, 70, 0.15);
+    border-color: var(--red-soft);
+  }
 }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
+
+.cta-warm:active { transform: scale(0.97); }
+.cta-warm:focus-visible {
+  outline: 3px solid var(--red-soft);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-warm {
+    animation: none;
+    border-color: var(--red-soft);
+    box-shadow: 0 0 18px 2px rgba(230, 57, 70, 0.3);
+  }
+}
 
 /* ── Mobile overrides ── */
 @media (max-width: 767px) {

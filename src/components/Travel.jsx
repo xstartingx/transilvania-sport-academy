@@ -1,4 +1,66 @@
 import { assets } from '../assets'
+import { TestimonialsColumn } from './ui/testimonials-columns-1'
+
+const TESTIMONIALS = [
+  {
+    text: "My son joined the U9 squad last year — the coaches treat every kid like a future pro. He looks forward to every training.",
+    image: "https://randomuser.me/api/portraits/women/12.jpg",
+    name: "Andreea P.",
+    role: "Parent of U9 Player",
+  },
+  {
+    text: "The training intensity and the focus on technique are next level. I've improved more here in six months than in two years at my old club.",
+    image: "https://randomuser.me/api/portraits/men/22.jpg",
+    name: "Matei R.",
+    role: "U16 Player",
+  },
+  {
+    text: "What surprised us most is the off-pitch culture — respect, discipline, school comes first. Exactly what we hoped to find.",
+    image: "https://randomuser.me/api/portraits/women/34.jpg",
+    name: "Diana M.",
+    role: "Parent of U14 Player",
+  },
+  {
+    text: "We travel 40 minutes each way for training and it's worth every minute. The academy structure is unlike anything else in the region.",
+    image: "https://randomuser.me/api/portraits/men/45.jpg",
+    name: "Bogdan T.",
+    role: "Parent of U17 Player",
+  },
+  {
+    text: "Playing for TSA opened doors I didn't know existed. Tournaments abroad, exposure, real coaching — all of it.",
+    image: "https://randomuser.me/api/portraits/men/58.jpg",
+    name: "Alex D.",
+    role: "U19 Player",
+  },
+  {
+    text: "The coaches actually know my kid — his strengths, what he needs to work on. It feels like a family, not a factory.",
+    image: "https://randomuser.me/api/portraits/women/67.jpg",
+    name: "Ioana V.",
+    role: "Parent of U11 Player",
+  },
+  {
+    text: "From the first training I knew this was different. Zeno and the staff push us hard but care even harder.",
+    image: "https://randomuser.me/api/portraits/men/71.jpg",
+    name: "Stefan L.",
+    role: "U15 Player",
+  },
+  {
+    text: "Two years in and my daughter's confidence on and off the pitch has transformed. The environment here is genuinely special.",
+    image: "https://randomuser.me/api/portraits/women/82.jpg",
+    name: "Cristina B.",
+    role: "Parent of U13 Player",
+  },
+  {
+    text: "Quality coaching, modern facilities, and a clear path of development from U9 all the way to seniors. TSA is the real deal.",
+    image: "https://randomuser.me/api/portraits/men/93.jpg",
+    name: "Radu N.",
+    role: "Seniors Squad",
+  },
+]
+
+const firstColumn  = TESTIMONIALS.slice(0, 3)
+const secondColumn = TESTIMONIALS.slice(3, 6)
+const thirdColumn  = TESTIMONIALS.slice(6, 9)
 
 export default function Travel() {
   return (
@@ -49,82 +111,17 @@ export default function Travel() {
             lineHeight: 0.88,
             letterSpacing: '-0.01em',
             textTransform: 'lowercase',
-            margin: '0 0 50px',
+            margin: '0 0 24px',
           }}
         >
           Testimonials
         </h2>
 
-        <div className="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-
-          {/* Left: girl in uniform + decorative elements */}
-          <div className="relative flex-shrink-0">
-            {/* Globe vector behind girl */}
-            <img
-              src={assets.globeVector}
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-              style={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
-                width: '110%',
-                opacity: 0.5,
-                zIndex: 0,
-                pointerEvents: 'none',
-              }}
-            />
-            {/* Girl in uniform */}
-            <img
-              src={assets.girlInUniform}
-              alt="Spielerin in Uniform"
-              loading="lazy"
-              style={{
-                width: 'clamp(180px, 35vw, 320px)',
-                position: 'relative',
-                zIndex: 1,
-                filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.4))',
-              }}
-            />
-          </div>
-
-          {/* Right: text + CTA */}
-          <div className="flex-1">
-            <h2
-              className="font-ntf text-white"
-              style={{
-                fontSize: 'clamp(2rem, 6vw, 4rem)',
-                lineHeight: 0.95,
-                letterSpacing: '-0.01em',
-                margin: '0 0 24px',
-              }}
-            >
-              What our<br />players say
-            </h2>
-
-            <p
-              className="font-rubik text-white"
-              style={{
-                fontSize: '15px',
-                lineHeight: 1.7,
-                fontWeight: 500,
-                opacity: 0.85,
-                maxWidth: '500px',
-                marginBottom: '32px',
-              }}
-            >
-              It is a long established fact that a reader will be distracted by the readable content
-              of a page when looking at its layout. The point of using Lorem Ipsum is that it has a
-              more-or-less normal distribution of letters, as opposed to using 'Content here, content here'.
-            </p>
-
-            <a href="#" className="btn-regular" style={{ width: 'fit-content' }}>
-              More info
-              <img src={assets.arrow} alt="" style={{ height: '20px', marginLeft: '8px' }} />
-            </a>
-          </div>
+        {/* Animated testimonial columns */}
+        <div className="flex justify-center gap-6 mt-4 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)] max-h-[640px] overflow-hidden">
+          <TestimonialsColumn testimonials={firstColumn} duration={18} />
+          <TestimonialsColumn testimonials={secondColumn} className="hidden md:block" duration={22} />
+          <TestimonialsColumn testimonials={thirdColumn}  className="hidden lg:block" duration={20} />
         </div>
       </div>
     </section>

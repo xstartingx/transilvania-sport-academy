@@ -5,7 +5,7 @@
 // - framer-motion is available via the motion package already installed
 
 import * as React from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { SquareArrowOutUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -273,6 +273,9 @@ function DefaultFanCard({ item }: { item: CardStackItem; active: boolean }) {
           <img
             src={item.imageSrc}
             alt={item.title}
+            width={1400}
+            height={2100}
+            decoding="async"
             style={{
               height: "100%",
               width: "100%",
